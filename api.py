@@ -178,8 +178,19 @@ def render_dir_listing(path, title, parent_link="/", filter_func=None, strip_ext
 
 @app.route('/')
 def root():
-    return render_dir_listing(BASE_DIR, 'dx-api', parent_link='',
-        filter_func=lambda p: p.is_dir() and len(p.name) == 1 and p.name.isalpha())
+    rows = ''
+    for letter in 'abcdefghijklmnopqrstuvwxyz':
+        if (BASE_DIR / letter).is_dir():
+            rows += f'<tr><td style="width:30px">&#128193;</td><td><a href="/{letter}/">{letter}</a></td></tr>'
+    page = f"""<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>dx-api</title>{HTML_STYLES}
+<style>table{{width:100%;border-collapse:collapse;font-family:'Segoe UI',sans-serif}}td{{padding:8px 12px;border-bottom:1px solid #2d2d2d}}tr:hover td{{background:#2a2d2e}}a{{color:#569cd6;text-decoration:none}}a:hover{{text-decoration:underline}}.editor{{padding:8px 16px}}</style>
+</head><body>
+<div class="title-bar"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><span class="filename">dx-api</span></div>
+<div class="editor"><table>{rows}</table></div>
+</body></html>"""
+    return page
 
 @app.route('/<letter>/')
 def letter_folder(letter):
