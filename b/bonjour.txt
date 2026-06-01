@@ -1,0 +1,11 @@
+Salut les amis !
+
+Ce fichier est dans le dossier b/
+et sert d'exemple pour l'API dx-api.
+
+Tu peux editer ce fichier directement
+et rafraichir la page pour voir
+les changements en direct.
+
+C'est pratique pour prendre des notes
+ou partager du texte sur le reseau.

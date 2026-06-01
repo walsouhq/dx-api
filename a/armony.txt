@@ -1,0 +1,14 @@
+Bienvenue dans mon bloc-notes
+
+Ce fichier s'appelle armony.txt
+il se trouve dans le dossier a/
+
+Tu peux creer autant de fichiers .txt
+que tu veux dans n'importe quel dossier
+de a/ a z/
+
+Exemple d'acces :
+  http://127.0.0.1:5050/a/armony
+  http://127.0.0.1:5050/z/zen
+
+Amuse-toi bien !

@@ -1,0 +1,10 @@
+Le zen du developpeur
+
+1. Ecrire du code propre
+2. Tester avant de deployer
+3. Documenter son travail
+4. Partager avec la communaute
+5. Toujours apprendre
+
+"Le code est comme un poeme.
+Il doit etre court, clair et elegant."
