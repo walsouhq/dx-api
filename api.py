@@ -121,14 +121,24 @@ def render_notepad(filename, content, letter):
 </html>"""
     return page
 
-def render_dir_listing(path, title, parent_link="/"):
+def render_dir_listing(path, title, parent_link="/", filter_func=None, strip_ext=None):
     items = sorted(os.listdir(path))
+    if filter_func:
+        items = [i for i in items if filter_func(path / i)]
     rows = ''
     for item in items:
-        full = os.path.join(path, item)
-        icon = '&#128193;' if os.path.isdir(full) else '&#128196;'
-        link = item + ('/' if os.path.isdir(full) else '')
-        rows += f'<tr><td style="width:30px">{icon}</td><td><a href="{link}">{item}</a></td></tr>'
+        full = Path(path) / item
+        is_dir = full.is_dir()
+        icon = '&#128193;' if is_dir else '&#128196;'
+        display = item
+        link = item
+        if not is_dir and strip_ext:
+            base, ext = os.path.splitext(item)
+            if ext == strip_ext:
+                display = base
+                link = base
+        link += '/' if is_dir else ''
+        rows += f'<tr><td style="width:30px">{icon}</td><td><a href="{link}">{display}</a></td></tr>'
 
     if not rows:
         rows = '<tr><td colspan="2" style="color:#666;text-align:center;padding:2rem;">Dossier vide</td></tr>'
@@ -168,14 +178,15 @@ def render_dir_listing(path, title, parent_link="/"):
 
 @app.route('/')
 def root():
-    return render_dir_listing(BASE_DIR, 'dx-api', parent_link='')
+    return render_dir_listing(BASE_DIR, 'dx-api', parent_link='',
+        filter_func=lambda p: p.is_dir() and len(p.name) == 1 and p.name.isalpha())
 
 @app.route('/<letter>/')
 def letter_folder(letter):
     letter_path = BASE_DIR / letter
     if not letter_path.is_dir():
         abort(404)
-    return render_dir_listing(letter_path, f'dx-api/{letter}/')
+    return render_dir_listing(letter_path, f'dx-api/{letter}/', parent_link='/', strip_ext='.txt')
 
 @app.route('/<letter>/<name>')
 def show_file(letter, name):
