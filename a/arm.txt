@@ -1,0 +1,56 @@
+==============================================================
+Guild: V2 pokeball
+Channel: a / arm
+==============================================================
+
+[02/10/2025 21:38] die_99320937
+email: mariadavo2015@yahoo.com
+firstname: Maria
+lastname: MARDESOVA
+msisdn: 0764540284
+birthDate: 1986-01-13T00:00:00+01:00
+birthCity: None
+birthDepartment: 00
+postalCode: 56100
+city: LORIENT
+streetName: 2 RUE RAYMOND QUERO
+offerStatus: actif
+offerName: Série Free
+offerPrice: 1199
+terminationReason: None
+terminationDate: None
+activationDate: 2024-04-16T17:20:42+02:00
+
+-----------------------------
+
+email: mariadavo2015@yahoo.com
+firstname: maria
+lastname: MARDESOVA
+msisdn: 0641375343
+birthDate: 1986-01-13T00:00:00+01:00
+birthCity: None
+birthDepartment: 00
+postalCode: 56100
+city: LORIENT
+streetName: 2 RUE RAYMOND QUERO
+offerStatus: actif
+offerName: Forfait Free
+offerPrice: None
+terminationReason: None
+terminationDate: None
+activationDate: 2023-06-21T17:52:32+02:00
+
+
+[09/10/2025 20:57] relatifs
+iban: FR5420041010130885107V03452
+bic: PSSTFRPPREN
+
+Etg:0 Pte:34
+
+
+==============================================================
+Exported 2 message(s)
+==============================================================
+FAKE
+si vous voyez ces infos quelque part
+sachez que ces fakes
